@@ -273,6 +273,9 @@ if (templateLibrary) {
   const code = templateLibrary.querySelector('[data-library-code]');
   const copyButton = templateLibrary.querySelector('[data-library-copy]');
   const tabs = [...templateLibrary.querySelectorAll('[data-library-tab]')];
+  const panelHeadings = [
+    ...templateLibrary.querySelectorAll('[data-library-panel-heading]'),
+  ];
   const panels = [...templateLibrary.querySelectorAll('[data-library-panel]')];
   const newItemLifetimeInDays = 28;
   let currentCode = '';
@@ -348,6 +351,11 @@ if (templateLibrary) {
       const active = tab.dataset.libraryTab === name;
       tab.classList.toggle('is-active', active);
       tab.setAttribute('aria-selected', String(active));
+      tab.setAttribute('tabindex', active ? '0' : '-1');
+    });
+
+    panelHeadings.forEach((heading) => {
+      heading.hidden = heading.dataset.libraryPanelHeading !== name;
     });
 
     panels.forEach((panel) => {
@@ -357,8 +365,29 @@ if (templateLibrary) {
     });
   };
 
-  tabs.forEach((tab) => {
+  tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => selectTab(tab.dataset.libraryTab));
+
+    tab.addEventListener('keydown', (event) => {
+      let nextIndex;
+
+      if (event.key === 'ArrowLeft') {
+        nextIndex = (index - 1 + tabs.length) % tabs.length;
+      } else if (event.key === 'ArrowRight') {
+        nextIndex = (index + 1) % tabs.length;
+      } else if (event.key === 'Home') {
+        nextIndex = 0;
+      } else if (event.key === 'End') {
+        nextIndex = tabs.length - 1;
+      } else {
+        return;
+      }
+
+      event.preventDefault();
+      const nextTab = tabs[nextIndex];
+      selectTab(nextTab.dataset.libraryTab);
+      nextTab.focus();
+    });
   });
 
   const loadCode = async (url) => {

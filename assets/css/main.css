@@ -1013,10 +1013,12 @@ p {
 
 .template-library__tabs {
   display: inline-flex;
+  width: fit-content;
   max-width: 100%;
-  gap: 0.3rem;
-  margin-top: 1.5rem;
-  padding: 0.3rem;
+  align-self: flex-start;
+  gap: 0.4rem;
+  margin: 0.8rem 0 0.9rem;
+  padding: 0.35rem;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--soft);
@@ -1026,17 +1028,19 @@ p {
 
 .template-library__tab {
   flex: 0 0 auto;
-  min-height: 44px;
-  padding: 0.6rem 0.9rem;
+  min-width: 11.5rem;
+  min-height: 48px;
+  padding: 0.7rem 1.1rem;
   border: 1px solid color-mix(in srgb, var(--line) 72%, var(--ink));
   border-radius: 6px;
   background: var(--surface);
   color: var(--ink);
   cursor: pointer;
   font: inherit;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 800;
   line-height: 1.2;
+  white-space: nowrap;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
   transition:
     background-color 160ms ease,
@@ -1065,7 +1069,7 @@ p {
 }
 
 .template-library__panel {
-  padding-top: 1.1rem;
+  padding-top: 0;
 }
 
 .template-library__panel[hidden] {
@@ -1077,7 +1081,11 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+.template-library__panel-heading[hidden] {
+  display: none;
 }
 
 .template-library__panel-heading > div {
@@ -1546,6 +1554,17 @@ p {
 
   .template-library__detail {
     padding: 1rem;
+  }
+
+  .template-library__tabs {
+    width: 100%;
+    align-self: stretch;
+  }
+
+  .template-library__tab {
+    min-width: 0;
+    flex: 1 1 0;
+    padding-inline: 0.65rem;
   }
 }
 

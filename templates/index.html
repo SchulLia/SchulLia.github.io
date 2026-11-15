@@ -86,21 +86,58 @@ description: LiaScript-Standards sowie SchulLia-Tutorials und -Demos mit CheatSh
           >Originalquelle</a>
         </header>
 
+        <div
+          class="template-library__panel-heading"
+          data-library-panel-heading="preview"
+        >
+          <div>
+            <strong>Direkt in LiaScript ausprobieren</strong>
+            <span>Die Vorschau verwendet denselben Kurscode wie der Kopierbereich.</span>
+          </div>
+          <a
+            class="text-link"
+            href="#"
+            target="_blank"
+            rel="noreferrer"
+            data-library-open-preview
+          >Groß öffnen</a>
+        </div>
+
+        <div
+          class="template-library__panel-heading"
+          data-library-panel-heading="code"
+          hidden
+        >
+          <div>
+            <strong>Vollständiger Kurscode</strong>
+            <span>Dokumentkopf, Direktimporte und Beispiel in einer Datei.</span>
+          </div>
+          <button
+            type="button"
+            class="button button--secondary template-library__copy"
+            data-library-copy
+          >Code kopieren</button>
+        </div>
+
         <div class="template-library__tabs" role="tablist" aria-label="Ansicht wählen">
           <button
+            id="library-tab-preview"
             type="button"
             class="template-library__tab is-active"
             role="tab"
             aria-selected="true"
             aria-controls="library-preview"
+            tabindex="0"
             data-library-tab="preview"
           >Vorschau</button>
           <button
+            id="library-tab-code"
             type="button"
             class="template-library__tab"
             role="tab"
             aria-selected="false"
             aria-controls="library-code"
+            tabindex="-1"
             data-library-tab="code"
           >Code &amp; Imports</button>
         </div>
@@ -109,21 +146,9 @@ description: LiaScript-Standards sowie SchulLia-Tutorials und -Demos mit CheatSh
           class="template-library__panel is-active"
           id="library-preview"
           role="tabpanel"
+          aria-labelledby="library-tab-preview"
           data-library-panel="preview"
         >
-          <div class="template-library__panel-heading">
-            <div>
-              <strong>Direkt in LiaScript ausprobieren</strong>
-              <span>Die Vorschau verwendet denselben Kurscode wie der Kopierbereich.</span>
-            </div>
-            <a
-              class="text-link"
-              href="#"
-              target="_blank"
-              rel="noreferrer"
-              data-library-open-preview
-            >Groß öffnen</a>
-          </div>
           <iframe
             class="template-library__frame template-library__frame--course"
             title="Interaktive LiaScript-Vorschau"
@@ -136,20 +161,10 @@ description: LiaScript-Standards sowie SchulLia-Tutorials und -Demos mit CheatSh
           class="template-library__panel"
           id="library-code"
           role="tabpanel"
+          aria-labelledby="library-tab-code"
           data-library-panel="code"
           hidden
         >
-          <div class="template-library__panel-heading">
-            <div>
-              <strong>Vollständiger Kurscode</strong>
-              <span>Dokumentkopf, Direktimporte und Beispiel in einer Datei.</span>
-            </div>
-            <button
-              type="button"
-              class="button button--secondary template-library__copy"
-              data-library-copy
-            >Code kopieren</button>
-          </div>
           <pre class="template-library__code"><code data-library-code>Beispiel wird geladen …</code></pre>
         </section>
       </article>
