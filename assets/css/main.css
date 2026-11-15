@@ -1016,13 +1016,13 @@ p {
   width: fit-content;
   max-width: 100%;
   align-self: flex-start;
-  gap: 0.4rem;
-  margin: 0.8rem 0 0.9rem;
-  padding: 0.35rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--soft);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  gap: 0;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  box-shadow: none;
   overflow-x: auto;
 }
 
@@ -1031,37 +1031,39 @@ p {
   min-width: 11.5rem;
   min-height: 48px;
   padding: 0.7rem 1.1rem;
-  border: 1px solid color-mix(in srgb, var(--line) 72%, var(--ink));
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--ink);
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  color: #111;
   cursor: pointer;
   font: inherit;
   font-size: 0.82rem;
   font-weight: 800;
   line-height: 1.2;
   white-space: nowrap;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  box-shadow: none;
   transition:
     background-color 160ms ease,
-    border-color 160ms ease,
-    color 160ms ease,
-    box-shadow 160ms ease,
-    transform 160ms ease;
+    color 160ms ease;
 }
 
 .template-library__tab:hover {
-  border-color: var(--teal);
-  color: var(--ink);
-  background: color-mix(in srgb, var(--teal) 12%, var(--surface));
-  transform: translateY(-1px);
+  background: #e7eef4;
+  color: #111;
+}
+
+.template-library__tab:first-child {
+  border-radius: 8px 0 0;
+}
+
+.template-library__tab:last-child {
+  border-radius: 0 8px 0 0;
 }
 
 .template-library__tab.is-active {
-  border-color: var(--teal);
   background: var(--teal);
   color: #fff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+  box-shadow: none;
 }
 
 .template-library__tab.is-active:hover {
@@ -1106,7 +1108,7 @@ p {
   display: block;
   width: 100%;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 0 8px 8px;
   background: var(--paper);
 }
 
@@ -1126,7 +1128,7 @@ p {
   margin: 0;
   padding: 1rem;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 0 8px 8px;
   background: #151719;
   color: #e7eeee;
   overflow: auto;
