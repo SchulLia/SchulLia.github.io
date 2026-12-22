@@ -712,13 +712,40 @@ groups:
     subtitle: "Neue Makros zum direkten Ausprobieren"
     template: LiaScript
     items:
+      - id: tutorial-spreadsheet
+        added: "2026-12-22"
+        search_terms: ["Spreadsheet", "Spreadsheets", "Excel", "Tabelle", "Zellformel", "Zellbezug", "Zahlenfolge", "Tabellenquiz"]
+        name: "Tabellenkalkulation"
+        category: "Tutorials & Demos"
+        description: "Zellformeln ausprobieren und mit @spreadsheet.quiz Folgen sowie die Ergebnisse in einem Zellbereich prüfen."
+        topics: ["Tabellenkalkulation", "SpreadSheet"]
+        example_path: /examples/tutorials-demos/spreadsheet.md
+        source_url: https://github.com/LiaTemplates/SpreadSheet
+      - id: tutorial-flashcards
+        added: "2026-12-22"
+        search_terms: ["Flashcards", "Kartei", "Lernkarten", "Wendekarten", "Kartenstapel", "Wiederholen", "Vokabeln"]
+        name: "Karteikarten"
+        category: "Tutorials & Demos"
+        description: "Wendekarten und native LiaScript-Quizze mit @BeginStapel kombinieren und offene Karten wiederholen."
+        topics: ["Karteikarten", "lia-flashcards"]
+        example_path: /examples/tutorials-demos/flashcards.md
+        source_url: https://github.com/MINT-the-GAP/lia-flashcards
+      - id: tutorial-taschenrechner
+        added: "2026-12-22"
+        search_terms: ["Taschenrechner", "Calculator", "wissenschaftlicher Rechner", "Grundrechenprofil", "Rechenhilfe", "Ergebnis übernehmen"]
+        name: "Taschenrechner"
+        category: "Tutorials & Demos"
+        description: "Den Rechner mit @calculator am Antwortfeld öffnen und Ergebnisse direkt ins Quiz übernehmen."
+        topics: ["Taschenrechner", "lia-calculator"]
+        example_path: /examples/tutorials-demos/taschenrechner.md
+        source_url: https://github.com/MINT-the-GAP/lia-calculator
       - id: tutorial-lernpfad
         added: "2026-11-14"
-        search_terms: ["Lernempfehlung", "Empfehlungen", "nächste Übungen", "Lernstand", "individueller Lernweg", "MathPath"]
-        name: "Lernpfad"
+        search_terms: ["Lernpfad", "Lernempfehlung", "Empfehlungen", "nächste Übungen", "Lernstand", "individueller Lernweg", "MathPath"]
+        name: "MathePfad"
         category: "Tutorials & Demos"
-        description: "Lernstand auswerten und daraus passende Übungsangebote mit @Lernpfad anzeigen."
-        topics: ["Lernpfad", "lia-mathpath"]
+        description: "Lernstand auswerten und mit @MathePfad passende Übungen zum Wiederholen, Üben und Vertiefen anzeigen."
+        topics: ["MathePfad", "lia-mathpath"]
         example_path: /examples/tutorials-demos/lernpfad.md
         source_url: https://github.com/MINT-the-GAP/lia-mathpath
       - id: tutorial-tutorialquiz
